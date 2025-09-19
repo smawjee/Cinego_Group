@@ -1,0 +1,229 @@
+/* General Body Styles */
+body {
+    background-color: rgb(39, 39, 39);
+    margin: 0;
+    display: grid;
+    grid-template-rows: [nav] 70px [auth] 1fr [footer] auto [end-footer];
+    font-family: 'Open Sans', sans-serif;
+    color: white;
+}
+
+/* Navbar Styling */
+.navbar {
+    background-color: rgb(210, 11, 11);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 1rem;
+    border-style: solid;
+    border-color: black;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    height: 60px;
+    overflow: hidden;
+}
+
+/* Logo Styling */
+.logo {
+    font-size: 1.8em;
+    font-weight: bold;
+    white-space: nowrap;
+    color: white;
+    flex-shrink: 0;
+}
+
+/* Navbar List */
+.navbar ul {
+    display: flex;
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    flex-grow: 1;
+    justify-content: flex-start;
+    gap: 20px;
+}
+
+/* Navbar Links (Restored Original Font Style) */
+.navbar .nav {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 0.55rem 1rem; /* Use rem units */
+    margin-left: 1rem;
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bold;
+    font-size: 1.2rem; /* Font size in rem */
+    transition: background-color 0.3s;
+    border-radius: 0.5rem
+}
+
+/* Navbar Hover Effect */
+.navbar .nav:hover {
+    color: white;
+    background-color: rgb(158, 8, 8);
+}
+
+/* Media Query for Tablets and Smaller Screens */
+@media (max-width: 1024px) {
+    .navbar {
+        flex-direction: row;
+        justify-content: space-between;
+        height: auto;
+    }
+    .navbar ul {
+        flex-direction: row;
+        gap: 10px;
+    }
+    .navbar .nav {
+        font-size: 1.2rem;
+        padding: 0.5rem;
+    }
+}
+
+/* Form Styling */
+.MovieAdd-container {
+    max-width: 600px;
+    margin: 3rem auto;
+    padding: 2rem;
+    background-color: rgb(52, 52, 47);
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+}
+
+.MovieAdd-container h2 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: #f4eeee;
+}
+
+.input-group {
+    margin-bottom: 1.5rem;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: white;
+}
+
+.input-group input,
+.input-group select,
+.input-group textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid rgb(96, 87, 87);
+    border-radius: 5px;
+    background-color: rgb(39, 39, 39);
+    color: white;
+    font-size: 1rem;
+}
+
+.input-group textarea {
+    resize: vertical;
+}
+
+/* Button Styling */
+button {
+    width: 100%;
+    padding: 0.75rem;
+    background-color: rgb(210, 11, 11);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #a10909;
+}
+
+/* Style for the genre group to add a border */
+.genre-group {
+    border: 2px solid #f4f2f2; /* Red border to match the theme */
+    padding: 15px;
+    border-radius: 10px; /* Rounded corners */
+    margin-bottom: 1.5rem; /* Space below the section */
+}
+
+/* Style for the container holding the checkboxes */
+.checkbox-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px; /* Space between each checkbox */
+}
+
+/* Style for the labels and checkboxes */
+.checkbox-container label {
+    display: flex;
+    justify-content: space-between; /* Align label text to the left and checkbox to the right */
+    align-items: center;
+    font-size: 16px;
+    color: white;
+    cursor: pointer; /* Cursor pointer on hover */
+}
+
+.checkbox-container input[type="checkbox"] {
+    order: 1; /* Ensures the checkbox is positioned after the text */
+    width: 20px;
+    height: 20px;
+    border: 2px solid #fff; /* White border */
+    border-radius: 3px; /* Slightly rounded corners */
+    background-color: #000; /* Black background */
+    appearance: none; /* Remove default styling */
+    
+    cursor: pointer;
+}
+
+.checkbox-container input[type="checkbox"]:checked {
+    background-color: #e50914; /* Red background when checked */
+    border-color: #e50914; /* Red border when checked */
+}
+
+/* Add some hover effect for labels */
+.checkbox-container label:hover input[type="checkbox"] {
+    border-color: #e50914; /* Red border on hover */
+}
+
+
+/* Footer Section */
+footer {
+    background-color: rgb(52, 52, 47);
+    color: azure;
+    padding: 2rem 0;
+    text-align: center;
+    font-size: 1rem;
+    border-top: 0.2vh solid black;
+}
+
+.footer-content {
+    margin: 20px 0;
+}
+
+.footer-content h2 {
+    margin: 10px 0;
+}
+
+.footer-content p {
+    margin: 5px 0;
+}
+
+.social-icons {
+    margin-top: 1rem;
+}
+
+.social-icons a {
+    margin: 0 10px;
+    color: white;
+    text-decoration: none;
+    font-size: 1.5rem;
+}
+
+.social-icons a:hover {
+    color: #e50914;
+}
+

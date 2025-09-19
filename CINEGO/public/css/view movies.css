@@ -1,0 +1,532 @@
+body {
+    background-color: rgb(39, 39, 39);
+    margin: 0;
+    display: grid;
+    grid-template-rows: [nav] 70px [filter] 70px [movies] 1fr [footer] auto [end-footer];
+    font-family: 'Open Sans', sans-serif;
+    color: white;
+}
+
+/* Navbar Styling */
+.navbar {
+    background-color: rgb(210, 11, 11);
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 0.5rem;
+    border-style: solid;
+    border-color: black;
+    grid-row: nav/filter;
+    font-weight: bold;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    height: 60px; /* Fixed height for navbar */
+}
+
+/* Styling for the Cinego text logo */
+.logo {
+    font-size: 1.8em; /* Adjust this value to make the logo larger or smaller as needed */
+    font-weight: bold;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.navbar ul {
+    display: flex;
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    padding-top: 0.5rem;
+}
+
+.navbar li {
+    margin-right: 1rem;
+
+    padding-right: 1rem;
+}
+
+.navbar li:last-child {
+    border-right: none;
+}
+
+/* Navbar Links (Restored Original Font Style) */
+.navbar .nav {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 0.55rem 1rem; /* Use rem units */
+    margin-left: 1rem;
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bold;
+    font-size: 1.2rem; /* Font size in rem */
+    transition: background-color 0.3s;
+    border-radius: 0.5rem
+}
+
+/* Navbar Hover Effect */
+.navbar .nav:hover {
+    color: white;
+    background-color: rgb(158, 8, 8);
+}
+
+/* Filter Section */
+.filter {
+    background-color: rgb(22, 21, 21);
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    grid-row: filter/movies;
+    padding: 1rem;
+    height: 70px; /* Fixed height for filter section */
+    box-sizing: border-box;
+    margin-bottom: 20px; /* Space below the filter block */
+    border-radius: 5px; /* Add border-radius */
+}
+
+.dropdown {
+    position: relative;
+    display: inline-block;
+    margin: 0.2em 1.5em 0 0;
+}
+
+.button {
+    background-color:  rgb(194, 10, 10);/* Update color to match */
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: bold;
+    text-transform: uppercase; /* Make text uppercase */
+    padding: 10px 20px; /* Add padding */
+    transition: background-color 0.3s ease-in-out; /* Smooth transition */
+}
+
+.button:hover {
+    background-color: red; /* Update hover color */
+}
+
+/* Dropdown Content Styling */
+.content {
+    display: none;
+    position: absolute;
+    background-color: white;
+    box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+    z-index: 1;
+    border-radius: 4px;
+    overflow: hidden; /* Ensure dropdown items are contained */
+}
+
+.dropdown:hover .content {
+    display: block;
+}
+
+/* Dropdown Items */
+.content a {
+    color: black;
+    text-decoration: none;
+    display: block;
+    padding: 10px 20px; /* Add padding */
+    transition: background-color 0.3s ease-in-out; /* Smooth transition */
+}
+
+.content a:hover {
+    background-color: #f1f1f1;
+}
+
+/* Sub-content Items */
+.sub-content a {
+    padding-left: 24px; /* Indent sub-options */
+}
+
+.content a:hover, .sub-content a:hover {
+    background-color: lightgray;
+}
+
+/* Movies Section */
+.movies {
+    border: none;
+    grid-row: movies/footer;
+    display: flex;
+    justify-content: center;
+    padding-top: 20px; /* Space above the movie cards */
+}
+
+.centered {
+    margin: 1em 0 0 0;
+}
+
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4em; /* Adjust gap if necessary */
+    min-height: 400px;
+    width: 100%;
+}
+
+.card {
+    position: relative;
+    flex: 0 1 calc(33.33% - 4em); /* Adjust this value if needed */
+    margin-bottom: 2em;
+    border: none;
+    box-sizing: border-box;
+    max-width: 300px; /* Ensure max width */
+    min-width: 300px; /* Ensure min width */
+    height: 450px; /* Fixed height for consistency */
+    overflow: hidden; /* Prevent content overflow */
+}
+
+.card img {
+    display: block;
+    width: 100%;
+    height: auto; /* Ensure the image scales proportionally */
+    object-fit: cover; /* Ensure the image covers the area without distortion */
+    overflow: hidden; /* Prevent image overflow */
+}
+
+.overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 1em;
+    background: rgba(0, 0, 0, 0.7); /* Semi-transparent background */
+    color: white;
+    font-size: 1rem; /* Adjust font size as needed */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end; /* Ensure content is aligned at the bottom */
+}
+
+
+.age-rating {
+    padding: 0.5em;
+    color: white;
+    font-size: 0.8rem; /* Adjust font size as needed */
+    font-weight: bold; /* Make text bold */
+    margin-right: 0.5em; /* Space between the image and the title */
+}
+
+.age-rating img {
+    width: 30px; /* Adjust the size as needed */
+    height: auto; /* Maintain the aspect ratio */
+}
+
+.movie-title {
+    font-weight: bold;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-size: 1.2rem; /* Adjust font size for better visibility */
+    color: white; /* Set text color to white */
+}
+
+/* Improved Font Styling for Descriptions */
+.description {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; /* Change to your preferred font */
+    font-size: 0.9rem;
+    line-height: 1.4;
+    color: #ffffff; /* Ensure the text is readable against the background */
+    font-weight: 500; /* Slightly bolder font */
+}
+
+.card a {
+    display: block;
+    text-decoration: none;
+    position: relative;
+    overflow: hidden; /* Ensure the text doesn't overflow the image */
+}
+
+.card .overlay {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.75);
+    color: white;
+    padding: 10px;
+    box-sizing: border-box; /* Ensure padding is included in the element's size */
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+    white-space: normal; /* Allow text to wrap */
+    word-wrap: break-word; /* Ensure long words break to the next line */
+    overflow: hidden; /* Ensure the text doesn't overflow the overlay */
+}
+
+.card a:hover .overlay {
+    display: block;
+    opacity: 1;
+}
+
+.card a::after {
+    content: attr(data-description);
+    display: none;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* Center the text */
+    color: white;
+    padding: 10px;
+    border-radius: 5px;
+    white-space: normal; /* Allow text to wrap */
+    word-wrap: break-word; /* Ensure long words break to the next line */
+    overflow: hidden; /* Ensure the text doesn't overflow */
+    text-align: center; /* Center align the text */
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+}
+
+.card a:hover::after {
+    display: block;
+    opacity: 1;
+}
+
+/* Ensure search and reset buttons have fixed size and spacing */
+.search {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+    position: relative; /* Needed for absolute positioning of suggestions */
+    max-width: 500px; /* Limits the width of the search bar section */
+    gap: 10px; /* Adds space between the buttons */
+}
+
+/* Styling for the search input field */
+#search-input {
+    padding: 10px 15px; /* Added horizontal padding for better spacing */
+    width: 200px; /* Fixed width */
+    border: 1px solid #ccc;
+    border-radius: 4px 0 0 4px; /* Rounded corners */
+    outline: none;
+    font-size: 1em;
+    transition: border 0.3s ease-in-out; /* Smooth transition */
+}
+
+/* Focus style for the search input field */
+#search-input:focus {
+    border: 1px solid #007BFF; /* Blue border on focus */
+}
+
+/* Styling for the search button */
+#search-button {
+    padding: 10px 20px;
+    width: 100px; /* Fixed width */
+    background-color: rgb(194, 10, 10);
+    color: white;
+    border: none;
+    border-radius: 0 4px 4px 0; /* Rounded corners */
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: bold;
+    text-transform: uppercase; /* Make text uppercase */
+    transition: background-color 0.3s ease-in-out; /* Smooth transition */
+}
+
+/* Hover effect for the search button */
+#search-button:hover {
+    background-color: red;
+}
+/* 
+/* Styling for the reset button */
+#reset-button {
+    padding: 10px 20px;
+    width: 100px; /* Fixed width */
+    background-color: rgb(194, 10, 10);
+    color: white;
+    border: none;
+    border-radius: 4px; /* Rounded corners */
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: bold;
+    text-transform: uppercase; /* Make text uppercase */
+    transition: background-color 0.3s ease-in-out; /* Smooth transition */
+}
+
+/* Hover effect for the reset button */
+#reset-button:hover {
+    background-color: red;
+} */
+
+/* Additional styling for better alignment */
+.search-container {
+    margin: 10px 0; /* Adds margin for better spacing */
+    display: flex;
+    justify-content: center; /* Centers the search bar and button */
+    gap: 10px; /* Adds space between the buttons */
+}
+
+
+/* Search Suggestion Dropdown */
+.search-suggestions {
+    position: absolute;
+    top: 50px; /* Position below the search bar */
+    left: 0;
+    background-color: white;
+    box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+    z-index: 1;
+    border-radius: 4px;
+    width: calc(100% - 2px); /* Width of the search input */
+    max-height: 200px; /* Max height for overflow */
+    overflow-y: auto; /* Scrollable for large lists */
+    list-style-type: none; /* Remove default list style */
+    margin: 0;
+    padding: 0;
+}
+
+.search-suggestions li {
+    padding: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease-in-out; /* Smooth transition */
+    color: black; /* Set font color for readability */
+}
+
+.search-suggestions li:hover {
+    background-color: #f1f1f1;
+    color: black; /* Set font color for readability */
+}
+
+/* Footer */
+footer {
+    background-color: rgb(52, 52, 47);
+    color: azure;
+    border: none;
+    grid-row: footer/end-footer;
+    text-align: center;
+    padding: 1em;
+}
+
+@media screen and (min-width: 52em) {
+    .centered {
+        max-width: 50em;
+    }
+}
+
+
+
+/* Footer Section */
+footer {
+    background-color: rgb(52, 52, 47);
+    color: azure;
+    padding: 2rem 0; /* Add padding to the top and bottom */
+    text-align: center;
+    font-size: 1rem; /* Font size in rem */
+    border-top: 0.2vh solid black;
+    grid-row: footer/end-footer;
+}
+
+.footer-content {
+    margin: 20px 0;
+}
+
+.footer-content h2 {
+    margin: 10px 0; /* Add some margin around headings */
+}
+
+.footer-content p {
+    margin: 5px 0; /* Add some margin around paragraphs */
+}
+
+.social-icons {
+    margin-top: 1rem;
+}
+
+.social-icons a {
+    margin: 0 10px;
+    color: white;
+    text-decoration: none;
+    font-size: 1.5rem; /* Increase the size of the icons */
+}
+
+.social-icons a:hover {
+    color: #e50914; /* Change color on hover */
+}
+
+/* Genre Title Styling */
+.genre-title {
+    font-weight: bold;
+    cursor: default; /* Make it non-clickable */
+    color: #000; /* Black color to stand out */
+    padding: 10px 20px;
+}
+
+/* Container for filter boxes */
+.filter-container {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 1em;
+}
+
+/* Style for individual filter boxes */
+.filter-box {
+    padding: 10px;
+    border: 1px solid #ccc;
+    background-color: #f8f8f8;
+    border-radius: 5px;
+    min-width: 150px;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Active filter box style */
+.filter-box.active {
+    background-color: #007BFF; /* Blue background */
+    color: white; /* White text */
+}
+
+/* Default style for filter links */
+.sub-content a {
+    text-decoration: none;
+    color: #333;
+    padding: 5px 10px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Active filter link style */
+.sub-content a.active {
+    background-color: #007BFF; /* Blue background */
+    color: white; /* White text */
+}
+
+/* Hover effect for filter links */
+.sub-content a:hover {
+    background-color: #0056b3; /* Darker blue */
+    color: white; /* White text */
+}
+
+/* Styling for the Book Now button */
+.book-now-btn {
+    padding: 10px 20px;
+    background-color: rgb(194, 10, 10); /* Background color as before */
+    color: white; /* Text color */
+    border: none; /* Remove default border */
+    border-radius: 4px; /* Rounded corners */
+    cursor: pointer; /* Pointer cursor on hover */
+    font-size: 1em; /* Font size */
+    font-weight: bold; /* Bold text */
+    text-transform: uppercase; /* Uppercase text */
+    transition: background-color 0.3s ease-in-out; /* Smooth transition */
+    position: absolute; /* Position it absolutely */
+    bottom: 1em; /* Position at the bottom with some margin */
+    left: 50%; /* Center horizontally */
+    transform: translateX(-50%); /* Center adjustment */
+}
+
+/* Hover effect for the Book Now button */
+.book-now-btn:hover {
+    background-color: red; /* Change background color on hover */
+}
+
+/* Ensure card has relative positioning to contain the absolute button */
+.card {
+    position: relative;
+}
+

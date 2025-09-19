@@ -1,0 +1,336 @@
+body{
+
+	background-color: rgb(39, 39, 39);
+
+    font-size: 1rem; /* Base font size */
+
+    font-family: 'Open Sans', sans-serif;
+ 
+    margin: 0;
+ 
+    display:grid; /* makes a grid around every section */
+
+    grid-template-rows: [nav] 5% [movie] 30% [booking] 65% [footer] auto [end-footer]; /* defines the sizes of each grid section that are displayed below one after another */
+    
+ }
+
+ /* Logo Styling */
+.logo {
+  color: white;
+  font-weight: bold;
+  padding-right: 1rem; /* Space between the logo and the border */
+   /* Creates a vertical line to the right of the logo */
+  height: 100%; /* Ensure the border stretches the height of the navbar */
+  display: flex;
+  align-items: center; /* Center align logo vertically */
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; /* Use Open Sans font */
+  font-weight: bold; /* Make the font bold */
+  font-size: 2.0rem; /* Adjust the font size as needed */
+}
+
+ /* Navbar Styling */
+.navbar {
+    background-color: rgb(210, 11, 11);
+    display: flex;
+    justify-content: flex-start; /* Align items to the left */
+    align-items: center; /* Center items vertically */
+    padding: 0.5rem; /* Add some padding for better spacing */
+    
+    border-color: black;
+    grid-row: nav/movie; /* places the navbar in the top grid section */
+    z-index: 1000; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    font-weight: bold;
+}
+
+.navbar ul {
+    display: flex;
+    list-style-type: none;
+    margin: 0;
+    padding: 0; /* Remove padding */
+    overflow: hidden;
+    padding-top: 0.5rem; /* Add space above the nav links */
+}
+
+.navbar li {
+    margin-right: 1rem; /* Space between links */
+     /* Creates a vertical line between links */
+    padding-right: 1rem;
+}
+
+.navbar li:last-child {
+    border-right: none; /* Remove border from the last item */
+}
+
+/* Navbar Links (Restored Original Font Style) */
+.navbar .nav {
+  display: block;
+  color: white;
+  text-decoration: none;
+  padding: 0.55rem 1rem; /* Use rem units */
+  margin-left: 1rem;
+  text-align: center;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: bold;
+  font-size: 1.2rem; /* Font size in rem */
+  transition: background-color 0.3s;
+  border-radius: 0.5rem
+}
+
+/* Navbar Hover Effect */
+.navbar .nav:hover {
+  color: white;
+  background-color: rgb(158, 8, 8);
+}
+
+ .movie{
+
+    display: flex;
+
+    grid-row: movie/booking; /* places the movie section just below the navbar */
+
+    justify-content: center;
+
+ }
+
+/* Defines the width and height of the img part of the movie description section */
+ .poster{
+
+	border: solid red;
+
+    width: 250px;
+
+	  height: 350px;
+
+    margin: 5em 1em 0 0;
+
+    text-align: center;
+
+ }
+
+ /* Defines the width and height of the text part of the movie descriptions section */
+ .description{
+
+	color: white;
+
+	text-align: center;
+
+  text-wrap: wrap;
+
+  width: 400px;
+
+	height: fit-content;
+
+	margin: 10em 0 0 1em;
+
+ }
+
+ .description p{
+
+	font-size: 16pt;
+
+	line-height: auto;
+
+ }
+
+ .booking{
+
+    display: flex;
+
+    justify-content: center;
+
+    grid-row: booking/footer; /* places the forms section below the movie description section */
+
+ }
+
+/* Footer Section */
+footer {
+  background-color: rgb(52, 52, 47);
+  color: azure;
+  padding: 2rem 0; /* Add padding to the top and bottom */
+  text-align: center;
+  font-size: 1rem; /* Font size in rem */
+  border-top: 0.2vh solid black;
+  grid-row: footer/end-footer;
+}
+
+.footer-content {
+  margin: 20px 0;
+}
+
+.footer-content h2 {
+  margin: 10px 0; /* Add some margin around headings */
+}
+
+.footer-content p {
+  margin: 5px 0; /* Add some margin around paragraphs */
+}
+
+.social-icons {
+  margin-top: 1rem;
+}
+
+.social-icons a {
+  margin: 0 10px;
+  color: white;
+  text-decoration: none;
+  font-size: 1.5rem; /* Increase the size of the icons */
+}
+
+.social-icons a:hover {
+  color: #e50914; /* Change color on hover */
+}
+
+ /* defines the outer most part of the bookings form section */
+ .tickets {
+	width: 1300px;
+	height: fit-content;
+	border: 0.4mm solid rgba(0, 0, 0, 0.08);
+	border-radius: 3mm;
+	box-sizing: border-box;
+	padding: 10px;
+	font-family: poppins;
+	overflow: auto;
+	background: white;
+  }
+
+  /* defines the border around dates and times */
+  .ticket-selector {
+	background: rgb(243, 243, 243);
+	height: 100%;
+	display: flex;
+	align-items: center;
+	flex-direction: column;
+	box-sizing: border-box;
+	padding: 20px;
+  }
+
+  .dates input, .times input {
+	display: none;
+  }
+
+  /* styles the content inside the border to align dates and times */
+  .timings {
+	background: rgb(243, 243, 243);
+	height: inherit;
+	width: 60em;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+  }
+
+  /* aligns all the date input boxes so they are spaced and centered */
+  .dates {
+	width: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 2em;
+  }
+
+  /* styles the date radio buttons so they look like cards */
+  .dates-item {
+	width: 100px;
+	height: 90px;
+	font-size: 20pt;
+	background: rgb(233, 233, 233);
+	text-align: center;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-direction: column;
+	padding: 10px 0;
+	border-radius: 2mm;
+	cursor: pointer;
+  }
+
+  .day {
+	font-size: 12px;
+  }
+
+  .times {
+	width: 40%;
+	text-align: center;
+  }
+
+  /* styles the time radio buttons so they look like cards */
+  .time {
+	display: block;
+	font-size: 16pt;
+	width: fit-content;
+	padding: 20px 32px 0 32px;
+	background: rgb(233, 233, 233);
+	border-radius: 2mm;
+	cursor: pointer;
+  }
+
+  .timings input:checked + label {
+	background: rgb(28, 185, 120);
+	color: white;
+  }
+
+  /* "screening" contains the date radio buttons and 3d and 2d articles */
+  .screening{
+
+	margin-top: 20%;
+
+	display: flex;
+
+	justify-content: space-between;
+
+  }
+
+  .screening article{
+
+	display: block;
+
+	background-color: rgb(39, 39, 39);
+
+	color: white;
+
+	padding: 0 32px;
+
+	text-align: center;
+
+	font-size: 20pt;
+
+	border-style: solid;
+
+	line-height: 0;
+	
+  }
+
+  .twoD{
+
+	border-color: red;
+
+  }
+
+  .threeD{
+
+	border-color: blue;
+
+  }
+
+  .book{
+
+	margin-top: 20%;
+
+  }
+
+  .book button{
+	background: rgb(60, 60, 60);
+	color: white;
+	font-family: poppins;
+	font-size: 16pt;
+	padding: 21px 35px;
+	border-radius: 2mm;
+	outline: none;
+	border: none;
+	cursor: pointer;
+  }
+
+  i{
+
+	font-size: 50pt;
+
+  }

@@ -1,0 +1,214 @@
+body{
+
+    font-size: 1rem; /* Base font size */
+
+    font-family: 'Open Sans', sans-serif;
+
+	background-color: rgb(39, 39, 39);
+ 
+    margin: 0;
+ 
+    display:grid; /* makes a grid around every section */
+
+    grid-template-rows: [nav] 6% [details] 45% [price] 45% [footer] auto [end-footer]; /* defines the sizes of each section */
+    
+ }
+
+ /* Logo Styling */
+.logo {
+    color: white;
+    font-weight: bold;
+    padding-right: 1rem; /* Space between the logo and the border */
+     /* Creates a vertical line to the right of the logo */
+    height: 100%; /* Ensure the border stretches the height of the navbar */
+    display: flex;
+    align-items: center; /* Center align logo vertically */
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; /* Use Open Sans font */
+    font-weight: bold; /* Make the font bold */
+    font-size: 2.0rem; /* Adjust the font size as needed */
+ }
+
+/* Navbar Styling */
+.navbar {
+    background-color: rgb(210, 11, 11);
+    display: flex;
+    justify-content: flex-start; /* Align items to the left */
+    align-items: center; /* Center items vertically */
+    padding: 0.5rem; /* Add some padding for better spacing */
+    
+    border-color: black;
+    grid-row: nav/details; /* places the navbar in the top grid section */
+    z-index: 1000; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    font-weight: bold;
+}
+
+.navbar ul {
+    display: flex;
+    list-style-type: none;
+    margin: 0;
+    padding: 0; /* Remove padding */
+    overflow: hidden;
+    padding-top: 0.5rem; /* Add space above the nav links */
+}
+
+.navbar li {
+    margin-right: 1rem; /* Space between links */
+     /* Creates a vertical line between links */
+    padding-right: 1rem;
+}
+
+.navbar li:last-child {
+    border-right: none; /* Remove border from the last item */
+}
+
+/* Navbar Links (Restored Original Font Style) */
+.navbar .nav {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 0.55rem 1rem; /* Use rem units */
+    margin-left: 1rem;
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bold;
+    font-size: 1.2rem; /* Font size in rem */
+    transition: background-color 0.3s;
+    border-radius: 0.5rem
+}
+
+/* Navbar Hover Effect */
+.navbar .nav:hover {
+    color: white;
+    background-color: rgb(158, 8, 8);
+}
+
+.details{
+
+    grid-row: details/price; /* places the details section below the navbar section */
+
+    display: flex;
+
+    justify-content: center;
+
+}
+
+/* this defines the placement and size of the picture part of the movie description section */
+.poster{
+
+	border: solid red; /* makes a red border around the image */
+
+    width: 250px;
+
+	height: 350px;
+
+    margin: 5em 1em 0 0; /* places the poster division vertically in the middle and makes a space between the description section */
+
+    color: white;
+
+ }
+
+ /* this defines the placement and size of the text part of the movie description section */
+.description{
+
+	color: white;
+
+    font-size: 16pt;
+
+	text-align: center;
+
+    text-wrap: wrap;
+
+    width: 400px;
+
+	height: fit-content;
+
+	margin: 9em 0 0 1em; /* places vertically in the middle and creates a bigger gap between the two divs */
+
+ }
+
+
+.price{
+
+    grid-row: price/footer; /* places the price section after the movie descriptions section */
+
+    display: flex;
+
+    justify-content: center;
+
+}
+
+ /* this defines the placement and size of the cost text division */
+.cost{
+
+    color: white; 
+
+    font-size: 35pt;
+
+	text-align: center;
+
+    text-wrap: wrap;
+
+    width: 400px;
+
+	height: fit-content;
+
+	margin: 3em 1em 0 0; /* places vertically in the middle and creates a bigger gap between the two divs */
+
+}
+
+/* this defines the placement and size of the qr-code in the cost section */
+.qr-code{
+
+    color: white;
+
+	text-align: center;
+
+    text-wrap: wrap;
+
+    width: 250px;
+
+	height: 250px;
+
+	margin: 3em 0 0 1em; /* places vertically in the middle and creates a bigger gap between the two divs */
+
+    border-style: solid;
+
+}
+
+/* Footer Section */
+footer {
+    background-color: rgb(52, 52, 47);
+    color: azure;
+    padding: 2rem 0; /* Add padding to the top and bottom */
+    text-align: center;
+    font-size: 1rem; /* Font size in rem */
+    border-top: 0.2vh solid black;
+    grid-row: footer/end-footer;
+}
+
+.footer-content {
+    margin: 20px 0;
+}
+
+.footer-content h2 {
+    margin: 10px 0; /* Add some margin around headings */
+}
+
+.footer-content p {
+    margin: 5px 0; /* Add some margin around paragraphs */
+}
+
+.social-icons {
+    margin-top: 1rem;
+}
+
+.social-icons a {
+    margin: 0 10px;
+    color: white;
+    text-decoration: none;
+    font-size: 1.5rem; /* Increase the size of the icons */
+}
+
+.social-icons a:hover {
+    color: #e50914; /* Change color on hover */
+}

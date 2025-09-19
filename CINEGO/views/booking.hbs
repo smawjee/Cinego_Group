@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang = "en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        <title>Movie Booking</title>
+
+        <link rel = 'stylesheet' type = 'text/css' href = 'css/movie booking.css'/>
+
+        
+
+        <!-- for the arrow icons -->
+        <script src="https://kit.fontawesome.com/1a3fa77e88.js" crossorigin="anonymous"></script>
+
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    </head>
+
+    <body>
+      <!-- header section that contains the logo and navbar -->
+      <nav class="navbar">
+        <div class="logo">
+            <a href = "/" style = "text-decoration: none; color: inherit"><h1>CineGO 🎞️</h1></a>
+        </div>
+        <ul>
+            <li><a class="nav" href="/">Home</a></li>
+            <li><a class="nav" href="/viewmovies">View Movies</a></li>
+        </ul>
+      </nav>
+
+      <!-- this section is just below the header and contains the picture and description of the movie -->
+      <main class = "movie">
+
+          <!-- poster and description divs are to be displayed in the middle and side by side -->
+          <div class = "poster">
+              
+              <img id = "image"  width = "100%" height = "100%" alt = "Movie Poster">
+              <script>
+                document.getElementById("image").src = sessionStorage.getItem("imageLink");
+              </script>
+
+          </div>
+
+          <div class = "description">
+
+              <p id = "description">
+                <script>                    
+                  document.getElementById("description").innerText = sessionStorage.getItem("description");
+                </script>
+              </p>
+
+          </div>
+
+      </main>
+
+      <!-- this section takes up the majority of the page and contains a form in the middle of the section -->
+      <section class = "booking">
+
+        <!-- used this code as a reference https://youtu.be/zhwgLIyC97U?si=O2qUNE1-WXEnUNlJ -->
+
+        <!-- defines the outer container of the dates form with a white background -->
+        <div class="tickets">
+
+          <!-- this has a slightly darker background and contains all the content -->
+          <div class="ticket-selector">
+
+            <!-- "timings" has both the date and time input boxes in it -->
+            <div class="timings">
+
+              <div class="dates">
+                <input type="radio" name="date" id="d1" checked onclick="setDate(17, 'Sun')" />
+                <label for="d1" class="dates-item">
+                  <div class="day">Sun</div>
+                  <div class="date">17</div>
+                </label>
+                <input type="radio" id="d2" name="date" onclick="setDate(18, 'Mon')" />
+                <label class="dates-item" for="d2">
+                  <div class="day">Mon</div>
+                  <div class="date">18</div>
+                </label>
+                <input type="radio" id="d3" name="date" onclick="setDate(19, 'Tue')" />
+                <label class="dates-item" for="d3">
+                  <div class="day">Tue</div>
+                  <div class="date">19</div>
+                </label>
+                <input type="radio" id="d4" name="date" onclick="setDate(20, 'Wed')" />
+                <label class="dates-item" for="d4">
+                  <div class="day">Wed</div>
+                  <div class="date">20</div>
+                </label>
+                <input type="radio" id="d5" name="date" onclick="setDate(21, 'Thu')" />
+                <label class="dates-item" for="d5">
+                  <div class="day">Thu</div>
+                  <div class="date">21</div>
+                </label>
+                <input type="radio" id="d6" name="date" onclick="setDate(22, 'Fri')" />
+                <label class="dates-item" for="d6">
+                  <div class="day">Fri</div>
+                  <div class="date">22</div>
+                </label>
+                <input type="radio" id="d7" name="date" onclick="setDate(23, 'Sat')" />
+                <label class="dates-item" for="d7">
+                  <div class="day">Sat</div>
+                  <div class="date">23</div>
+                </label>
+              </div>
+              
+              <!-- each time has an associated article that displays whether the movie is in 2d or 3d -->
+              <div class="times">
+                
+                <div class = "screening">
+                  <input type="radio" name="time" id="t1" checked onclick='setTime("11:00")'/>
+                  <label for="t1" class="time">11:00</label>
+
+                  <i class="fa-solid fa-arrow-right"></i>
+
+                  <article class = "twoD">
+
+                    <p>2D</p>
+
+                  </article>
+                </div>
+
+                <div class = "screening">
+                  <input type="radio" id="t2" name="time" onclick='setTime("14:30")'/>
+                  <label for="t2" class="time"> 14:30 </label>
+
+                  <i class="fa-solid fa-arrow-right"></i>
+
+                  <article class = "threeD">
+
+                    <p>3D</p>
+
+                  </article>
+                </div>
+
+                <div class = "screening">
+                  <input type="radio" id="t3" name="time" onclick='setTime("18:00")'/>
+                  <label for="t3" class="time"> 18:00 </label>
+
+                  <i class="fa-solid fa-arrow-right"></i>
+
+                  <article class = "twoD">
+
+                    <p>2D</p>
+
+                  </article>
+                </div>
+
+                <div class = "screening">
+                  <input type="radio" id="t4" name="time" onclick='setTime("21:30")'/>
+                  <label for="t4" class="time"> 21:30 </label>
+
+                  <i class="fa-solid fa-arrow-right"></i>
+
+                  <article class = "threeD">
+
+                    <p>3D</p>
+
+                  </article>
+
+                </div>
+
+                <!-- this is the submit button for the form -->
+                <div class = "book">
+
+                  <button onclick = "window.location.href = '/seatselection'" type="button">Proceed Booking</button>
+
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <footer>
+          
+        <div class="footer-content">
+          <h2>About Us</h2>
+          <p>CineGO is your ultimate destination for the latest and greatest in cinema. We bring you new releases, featured movies, and much more!</p>
+          <h2>Contact Us</h2>
+          <p>Email: support@cinego.com | Phone: +1 123 456 7890</p>
+          <div class="social-icons">
+              <a href="#"><i class="fa fa-facebook"></i></a>
+              <a href="#"><i class="fa fa-twitter"></i></a>
+              <a href="#"><i class="fa fa-instagram"></i></a>
+          </div>
+        </div>
+
+      </footer>
+
+    </body>
+      <script src = "javascript/Image Passing.js"></script>
+</html>

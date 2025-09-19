@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang = "en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        <title>Seat Selection</title>
+
+        <link rel = 'stylesheet' type = 'text/css' href = 'css/seat selection.css'/>
+
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+        <link
+        href="https://fonts.googleapis.com/icon?family=Material+Icons|Material+Icons+Outlined|Material+Icons+Round|Material+Icons+Sharp|Material+Icons+Two+Tone"
+        rel="stylesheet"
+        />
+
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+
+    </head>
+
+    <body>
+
+        <!-- header section that contains the logo and navbar -->
+        <nav class="navbar">
+            <div class="logo">
+                <a href = "/" style = "text-decoration: none; color: inherit"><h1>CineGO 🎞️</h1></a>
+            </div>
+            <ul>
+                <li><a class="nav" href="/">Home</a></li>
+                <li><a class="nav" href="/viewmovies">View Movies</a></li>
+            </ul>
+        </nav>
+
+        <!-- this section takes up half the page and contains the ticket box in the middle -->
+        <section class = "screening">
+
+            <!-- this defines the outer borders of the seat selection container -->
+            <div class="tickets">
+
+                <!-- this area has a slightly darker background than the outer container -->
+                <div class="ticket-selector">
+
+                    <h1 class = "head" >Screen is here</h1>
+                
+                    <!-- this contains both the seat legend and the seat check boxes -->
+                    <div class="seats">
+
+                        <!-- seat check boxes -->
+                        <div class="all-seats">
+
+                            <input type="checkbox" name="tickets" id="s1"/>
+
+                            <label for="s1" class="seat booked"></label>
+
+                        </div>
+
+                        <!-- seat legend -->
+                        <div class="status">
+
+                            <p class="item">Available</p>
+
+                            <p class="item">Booked</p>
+
+                            <p class="item">Selected</p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- this is below the ticket selector division and contains the price and count of the tickes -->
+                <div class="price">
+
+                    <div class="total">
+
+                        <span> <span class="count">0</span> Tickets </span>
+
+                        <div class = "pounds">
+                            <label>£</label>
+                            <div class="amount" id = "amount" name = "amount">0</div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- this section takes up the other half of the page and has an input box for the email and a submit button -->
+        <section class = "form">
+
+            <div>
+
+                <form>
+
+                    <input type = "text" id = "email" name = "email" placeholder="Guest Email" default= "">
+
+                </form>
+
+                <button onclick = "verifyInput_Redirect()"  class = "book" type="button">Book Now</button>
+            </div>
+
+        </section>
+
+        <footer>
+            
+            <div class="footer-content">
+                <h2>About Us</h2>
+                <p>CineGO is your ultimate destination for the latest and greatest in cinema. We bring you new releases, featured movies, and much more!</p>
+                <h2>Contact Us</h2>
+                <p>Email: support@cinego.com | Phone: +1 123 456 7890</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fa fa-facebook"></i></a>
+                    <a href="#"><i class="fa fa-twitter"></i></a>
+                    <a href="#"><i class="fa fa-instagram"></i></a>
+                </div>
+              </div>
+
+        </footer>
+
+    </body>
+
+    <!-- used this code as a reference https://youtu.be/zhwgLIyC97U?si=O2qUNE1-WXEnUNlJ -->
+    <script src = "javascript/seat selection.js"></script>
+
+</html>

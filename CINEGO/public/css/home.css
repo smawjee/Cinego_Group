@@ -1,0 +1,268 @@
+/* Styling for the Cinego text logo */
+.logo {
+    font-size: 1.8em; /* Adjust this value to make the logo larger or smaller as needed */
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bold;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Body Styling */
+body {
+    font-size: 1rem; /* Base font size */
+    font-family: 'Open Sans', sans-serif;
+    background-color: rgb(39, 39, 39);
+    color: white;
+    margin: 0;
+    display: grid;
+    grid-template-rows: [nav] 5% [new-releases] 50% [movies] 50% [footer] 20% [end-footer];
+    font-weight: bold;
+}
+
+/* Navbar Styling */
+.navbar {
+    background-color: rgb(210, 11, 11);
+    display: flex;
+    justify-content: flex-start; /* Align items to the left */
+    align-items: center; /* Center items vertically */
+    padding: 0.5rem; /* Add some padding for better spacing */
+    border-color: black;
+    grid-row: nav/new-releases;
+    z-index: 1000; 
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    font-weight: bold;
+}
+
+/* Rest of your CSS... */
+
+
+.navbar ul {
+    display: flex;
+    list-style-type: none;
+    margin: 0;
+    padding: 0; /* Remove padding */
+    overflow: hidden;
+    padding-top: 0.5rem; /* Add space above the nav links */
+}
+
+.navbar li {
+    margin-right: 1rem; /* Space between links */
+     /* Creates a vertical line between links */
+    padding-right: 1rem;
+}
+
+.navbar li:last-child {
+    border-right: none; /* Remove border from the last item */
+}
+
+/* Navbar Links (Restored Original Font Style) */
+.navbar .nav {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 0.55rem 1rem; /* Use rem units */
+    margin-left: 1rem;
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bold;
+    font-size: 1.2rem; /* Font size in rem */
+    transition: background-color 0.3s;
+    border-radius: 0.5rem
+}
+
+/* Navbar Hover Effect */
+.navbar .nav:hover {
+    color: white;
+    background-color: rgb(158, 8, 8);
+}
+
+/* New Releases Section */
+.new-releases {
+    border-style: solid;
+    border-color: black;
+    grid-row: new-releases/movies;
+    font-family: 'Open Sans', sans-serif;
+    font-weight: bold;
+    color: white;
+    overflow: hidden; /* Prevent overflow */
+    padding: 1rem; /* Add padding around new releases */
+}
+
+/* Movies Section */
+.movies {
+    border-style: solid;
+    border-color: black;
+    grid-row: movies/footer;
+    font-family: 'Open Sans', sans-serif;
+    font-weight: bold;
+    color: white;
+}
+
+/* Footer */
+footer {
+    border-top: 0.2vh solid black;
+    background-color: rgb(52, 52, 47);
+    color: azure;
+    grid-row: footer/end-footer;
+    padding: 2vh;
+    text-align: center;
+    font-size: 1rem; /* Font size in rem */
+}
+
+/* Image Sizing */
+.image-sizing {
+    width: 100%; /* Make the images take the full width of the slide */
+    height: 90%; /* Increase the height for larger images */
+    object-fit: cover; /* Maintain aspect ratio and cover the box */
+    border-radius: 1vh;
+    margin: 0; /* Remove any margins */
+    transition: transform 0.5s ease;
+}
+
+.image-sizing:hover {
+    transform: scale(1.01);
+}
+
+
+/* Slideshow Container */
+.slideShow-container {
+    display: flex;
+    overflow: hidden; /* Hide the scrollbar */
+    position: relative; /* For positioning arrows */
+    width: 100%;
+    scroll-behavior: smooth; /* Smooth scrolling */
+}
+
+
+/* Individual SlideShow item */
+.SlideShow {
+    display: flex;
+    transition: transform 0.5s ease; /* Smooth transition */
+    width: 100%;
+}
+
+.slide {
+    flex: 0 0 25%; /* Each slide takes up 25% of the container */
+    box-sizing: border-box;
+    padding: 0; /* Remove padding */
+    margin: 0 0.1rem; /* Small margin to keep them visually distinct */
+}
+
+/* Add styles for navigation buttons */
+button.prev, button.next {
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    width: auto;
+    padding: 16px;
+    margin-top: -22px;
+    color: white;
+    font-weight: bold;
+    font-size: 18px;
+    transition: 0.6s ease;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1; /* Ensure buttons are on top */
+    border: none; /* Remove default border */
+     /* Make the button circular */
+}
+
+button.next {
+    right: 10px; /* Move it slightly in from the edge */
+     /* Make it a circle */
+}
+
+button.prev {
+    left: 10px; /* Move it slightly in from the edge */
+    
+}
+
+button.prev:hover, button.next:hover {
+    background-color: rgba(0, 0, 0, 0.8);  /* Darker shade on hover */
+    color: #fff;  /* Ensure text remains visible */
+}
+
+.prev, .next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    padding: 10px;
+    font-size: 20px;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.prev {
+    left: 0;
+}
+
+.next {
+    right: 0;
+}
+
+
+
+
+.book-tickets-button {
+    display: inline-block;
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #fff;
+    background-color: #000;
+    border: none;
+    border-radius: 5px;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    margin: 10px 0;
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+    z-index: 1000;
+}
+
+.book-tickets-button:hover {
+    background-color: #444;
+}
+
+/* Footer Section */
+footer {
+    background-color: rgb(52, 52, 47);
+    color: azure;
+    padding: 2rem 0; /* Add padding to the top and bottom */
+    text-align: center;
+    font-size: 1rem; /* Font size in rem */
+    border-top: 0.2vh solid black;
+    grid-row: footer/end-footer;
+}
+
+.footer-content {
+    margin: 20px 0;
+}
+
+.footer-content h2 {
+    margin: 10px 0; /* Add some margin around headings */
+}
+
+.footer-content p {
+    margin: 5px 0; /* Add some margin around paragraphs */
+}
+
+.social-icons {
+    margin-top: 1rem;
+}
+
+.social-icons a {
+    margin: 0 10px;
+    color: white;
+    text-decoration: none;
+    font-size: 1.5rem; /* Increase the size of the icons */
+}
+
+.social-icons a:hover {
+    color: #e50914; /* Change color on hover */
+}

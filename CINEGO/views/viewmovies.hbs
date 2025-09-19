@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Movies</title>
+    <link rel="stylesheet" type="text/css" href="css/view movies.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            <a href = "/" style = "text-decoration: none; color: inherit"><h1>CineGO 🎞️</h1></a>
+        </div>
+        <ul>
+            <li><a class="nav" href="/">Home</a></li>
+            <li><a class="nav" href="/viewmovies">View Movies</a></li>
+        </ul>
+    </nav>
+
+    <div class="filter">
+        <div class="dropdown">
+            <button class="button">Filter</button>
+            <div class="content">
+                <a href="#" class="genre-title">Genre</a>
+                <div class="sub-content">
+                    <a href="#" data-genre="Action">Action</a>
+                    <a href="#" data-genre="Horror">Horror</a>
+                    <a href="#" data-genre="Comedy">Comedy</a>
+                    <a href="#" data-genre="Drama">Drama</a>
+                    <a href="#" data-genre="Sci-Fi">Sci-Fi</a>
+                    <a href="#" data-genre="Animation">Animation</a>
+                </div>
+
+                <a href="#" class="genre-title">Language</a>
+                <div class="sub-content">
+                    <a href="#" data-language="English">English</a>
+                    <a href="#" data-language="Hindi">Hindi</a>
+                    <a href="#" data-language="Malayalam">Malayalam</a>
+                    <a href="#" data-language="Telugu">Telugu</a>
+                </div>
+
+                <a href="#" class="genre-title">Age Rating</a>
+                <div class="sub-content">
+                    <a href="#" data-age-rating="U">U</a>
+                    <a href="#" data-age-rating="PG">PG</a>
+                    <a href="#" data-age-rating="12+">12+</a>
+                    <a href="#" data-age-rating="PG-13">PG-13</a>
+                    <a href="#" data-age-rating="15">15</a>
+                    <a href="#" data-age-rating="18">18</a>
+                </div>
+            </div>
+        </div>
+        <div class="search">
+            <input type="text" id="search-input" placeholder="Search movies...">
+            <button id="search-button" class="button">Search</button>
+            <button id="reset-button">Reset</button>
+        </div>
+    </div>
+
+    <main class="movies">
+        <div id="no-results" style="display: none;">No movies found</div>
+        <div class="centered">
+            <section class="cards" id="movie-cards">
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <h2>About Us</h2>
+            <p>CineGO is your ultimate destination for the latest in cinema. We bring you new releases, featured movies, and much more!</p>
+            <h2>Contact Us</h2>
+            <p>Email: support@cinego.com | Phone: +1 123 456 7890</p>
+            <div class="social-icons">
+                <a href="#"><i class="fa fa-facebook"></i></a>
+                <a href="#"><i class="fa fa-twitter"></i></a>
+                <a href="#"><i class="fa fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="javascript/filter.js"></script>
+    
+    <script src="javascript/search.js"></script>
+</body>
+</html>

@@ -1,0 +1,438 @@
+body{
+
+   font-size: 1rem; /* Base font size */
+
+   font-family: 'Open Sans', sans-serif;
+
+   margin: 0;
+
+   background-color: rgb(39, 39, 39);
+
+   display:grid; /* makes a grid around every section */
+
+   grid-template-rows: [nav] 5% [screening] 55% [form] 25% [footer] auto [end-footer] /* defines the sizes of each grid section that are displayed below one after another */
+   
+}
+
+/* Logo Styling */
+.logo {
+   color: white;
+   font-weight: bold;
+   padding-right: 1rem; /* Space between the logo and the border */
+    /* Creates a vertical line to the right of the logo */
+   height: 100%; /* Ensure the border stretches the height of the navbar */
+   display: flex;
+   align-items: center; /* Center align logo vertically */
+   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; /* Use Open Sans font */
+   font-weight: bold; /* Make the font bold */
+   font-size: 2.0rem; /* Adjust the font size as needed */
+}
+
+/* Navbar Styling */
+.navbar {
+   background-color: rgb(210, 11, 11);
+   display: flex;
+   justify-content: flex-start; /* Align items to the left */
+   align-items: center; /* Center items vertically */
+   padding: 0.5rem; /* Add some padding for better spacing */
+   border-color: black;
+   grid-row: nav/screening; /* places the navbar in the top grid section */
+   z-index: 1000; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+   font-weight: bold;
+}
+
+.navbar ul {
+   display: flex;
+   list-style-type: none;
+   margin: 0;
+   padding: 0; /* Remove padding */
+   overflow: hidden;
+   padding-top: 0.5rem; /* Add space above the nav links */
+}
+
+.navbar li {
+   margin-right: 1rem; /* Space between links */
+    /* Creates a vertical line between links */
+   padding-right: 1rem;
+}
+
+.navbar li:last-child {
+   border-right: none; /* Remove border from the last item */
+}
+
+/* Navbar Links (Restored Original Font Style) */
+.navbar .nav {
+   display: block;
+   color: white;
+   text-decoration: none;
+   padding: 0.55rem 1rem; /* Use rem units */
+   margin-left: 1rem;
+   text-align: center;
+   font-family: Arial, Helvetica, sans-serif;
+   font-weight: bold;
+   font-size: 1.2rem; /* Font size in rem */
+   transition: background-color 0.3s;
+   border-radius: 0.5rem
+}
+
+/* Navbar Hover Effect */
+.navbar .nav:hover {
+   color: white;
+   background-color: rgb(158, 8, 8);
+}
+
+.screening{
+
+   grid-row: screening/form; /* places the seat selection section just below the navbar */
+
+   display: flex;
+
+   justify-content: center;
+
+}
+
+/* styles the overall seat select container */
+
+.tickets{
+
+   width: 550px;
+
+   height: fit-content;
+
+   border-style: solid;
+
+   margin: 5em 0 3em 0;
+
+   border: 0.4mm solid rgba(0, 0, 0, 0.08);
+
+   border-radius: 3mm;
+
+   box-sizing: border-box;
+
+   font-family: poppins;
+
+   max-height: 96vh;
+
+   overflow: auto;
+
+   background: white;
+
+}
+
+/* styles the upper part of the seat select  */
+
+.ticket-selector {
+
+   background: rgb(243, 243, 243);
+
+   display: flex;
+
+   align-items: center;
+
+   /* have spaces displayed between each seat */
+
+   justify-content: space-between;
+
+   flex-direction: column;
+
+   box-sizing: border-box;
+
+   padding: 20px;
+
+}
+
+/* styles the "screen here" text */
+
+.head {
+
+   display: flex;
+
+   justify-content: center;
+
+   margin-top: 35px;
+
+   margin-bottom: 60px;
+
+   font-size: 16px;
+
+   font-weight: 600;
+
+}
+
+/* styles the seat legend */
+
+.status {
+
+   width: 100%;
+
+   display: flex;
+
+   align-items: center;
+
+   justify-content: space-evenly;
+
+}
+
+.item {
+
+   font-size: 14px;
+
+   position: relative;
+
+}
+
+/* styles the seat legend */
+
+.item::before {
+
+   content: "";
+
+   position: absolute;
+
+   top: 50%;
+
+   left: -12px;
+
+   transform: translate(0, -50%);
+
+   width: 10px;
+
+   height: 10px;
+
+   background: rgb(255, 255, 255);
+
+   outline: 0.2mm solid rgb(120, 120, 120);
+
+   border-radius: 0.3mm;
+
+}
+
+.item:nth-child(2)::before {
+
+   background: rgb(180, 180, 180);
+
+   outline: none;
+
+}
+
+   .item:nth-child(3)::before {
+
+   background: rgb(28, 185, 120);
+
+   outline: none;
+
+}
+
+/* makes a css shape to represent a movie screen */
+.seats::before {
+	content: "";
+	position: absolute;
+   top: 15em;
+	left: 50%;
+	transform: translate(-50%, 0);
+	width: 220px;
+	height: 7px;
+	background: rgb(141, 198, 255);
+	border-radius: 3mm 3mm 0 0;
+	border-top: 0.3mm solid rgb(180, 180, 180);
+}
+
+/* puts the seats into a grid structure */
+
+.all-seats {
+
+   display: grid;
+
+   grid-template-columns: repeat(10, 1fr);
+
+   grid-gap: 15px;
+
+   margin: 60px 0;
+
+   margin-top: 20px;
+
+   position: relative;
+}
+
+/* styles the individual seat items */
+
+.seat {
+
+   width: 20px;
+
+   height: 20px;
+
+   background: white;
+
+   border-radius: 0.5mm;
+
+   outline: 0.3mm solid rgb(180, 180, 180);
+
+   cursor: pointer;
+}
+
+.all-seats input:checked + label {
+
+   background: rgb(28, 185, 120);
+
+   outline: none;
+
+}
+
+.seat.booked {
+
+   background: rgb(180, 180, 180);
+
+   outline: none;
+
+}
+
+.tickets input {
+
+   display: none;
+
+}
+
+/* styles the lower part of seat select */
+
+.price {
+
+   width: 100%;
+
+   box-sizing: border-box;
+
+   padding: 10px 20px;
+
+   display: flex;
+
+   align-items: center;
+
+   justify-content: space-between;
+
+}
+
+/* styles the mini div inside the lower part that displays the total and price */
+
+.total {
+
+   display: flex;
+
+   flex-direction: column;
+
+   align-items: flex-start;
+
+   justify-content: center;
+
+   font-size: 16px;
+
+   font-weight: 500;
+
+}
+
+.total span {
+
+   font-size: 11px;
+
+   font-weight: 400;
+
+}
+
+.form{
+
+   grid-row: form/footer;
+
+   padding-top: 2em;
+
+   display: flex;
+
+   justify-content: center;
+
+}
+
+/* Footer Section */
+footer {
+   background-color: rgb(52, 52, 47);
+   color: azure;
+   padding: 2rem 0; /* Add padding to the top and bottom */
+   text-align: center;
+   font-size: 1rem; /* Font size in rem */
+   border-top: 0.2vh solid black;
+   grid-row: footer/end-footer;
+}
+
+.footer-content {
+   margin: 20px 0;
+}
+
+.footer-content h2 {
+   margin: 10px 0; /* Add some margin around headings */
+}
+
+.footer-content p {
+   margin: 5px 0; /* Add some margin around paragraphs */
+}
+
+.social-icons {
+   margin-top: 1rem;
+}
+
+.social-icons a {
+   margin: 0 10px;
+   color: white;
+   text-decoration: none;
+   font-size: 1.5rem; /* Increase the size of the icons */
+}
+
+.social-icons a:hover {
+   color: #e50914; /* Change color on hover */
+}
+
+#email{
+   padding: .5em 8em .5em .5em;
+   font-size: 16pt;
+   border-radius: 4px;
+   box-sizing: border-box;
+
+}
+
+#book{
+
+   height:fit-content;
+
+   text-decoration: none;
+
+}
+
+.book {
+
+   margin: 4em auto;
+
+   display: block;
+
+	background: rgb(60, 60, 60);
+
+	color: white;
+
+	font-family: poppins;
+
+	font-size: 14px;
+
+   width: 10em;
+
+   height: 5em;
+
+	border-radius: 2mm;
+
+	outline: none;
+
+	border: none;
+
+	cursor: pointer;
+
+}
+
+.pounds{
+
+   display: flex;
+
+}

@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineGO</title>
+    <link rel="stylesheet" type="text/css" href="css/home.css">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            <a href = "/" style = "text-decoration: none; color: inherit"><h1>CineGO 🎞️</h1></a>
+        </div>
+        <ul>
+            <li><a class="nav" href="/">Home</a></li>
+            <li><a class="nav" href="/viewmovies">View Movies</a></li>
+        </ul>
+    </nav>
+
+    <div class="new-releases">
+        <h2>New Releases</h2>
+        <div id="new-releases" class="slideShow-container">
+            <button class="prev" onclick="plusSlides(-4, 'new-releases')">❮</button>
+            <div class="SlideShow" id="new-releases-slider">
+            
+            </div>
+            <button class="next" onclick="plusSlides(4, 'new-releases')">❯</button>
+        </div>
+    </div>
+
+    <div class="movies">
+        <h2>Featured Movies</h2>
+        <div id="featured-movies" class="slideShow-container">
+            <button class="prev" onclick="plusSlides(-4, 'featured-movies')">❮</button>
+            <div class="SlideShow" id="featured-movies-slider">
+                
+            </div>
+            <button class="next" onclick="plusSlides(4, 'featured-movies')">❯</button>
+        </div>
+    </div>
+
+    <a href="/viewmovies" class="book-tickets-button">Book Tickets 🎬</a>
+
+    <footer>
+        <div class="footer-content">
+            <h2>About Us</h2>
+            <p>CineGO is your ultimate destination for the latest and greatest in cinema. We bring you new releases, featured movies, and much more!</p>
+            <h2>Contact Us</h2>
+            <p>Email: support@cinego.com | Phone: +1 123 456 7890</p>
+            <div class="social-icons">
+                <a href="#"><i class="fa fa-facebook"></i></a>
+                <a href="#"><i class="fa fa-twitter"></i></a>
+                <a href="#"><i class="fa fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="javascript/slideshow.js"></script>
+
+</body>
+</html>
